@@ -85,6 +85,18 @@ namespace WindowsFormsApp1
             this.vehiculosBLL.EliminarVehiculo(vehiculoDS.Patente);
         }
 
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            // Si el que se está cerrando es el MDI Parent, dejamos pasar
+            if (e.CloseReason == CloseReason.MdiFormClosing)
+            {
+                base.OnFormClosing(e);
+                return;
+            }
+
+            // En cualquier otro caso, cancelamos el cierre
+            e.Cancel = true;
+        }
         private class VehiculoDataSource
         {
             private string patente;

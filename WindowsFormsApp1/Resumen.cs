@@ -69,7 +69,18 @@ namespace WindowsFormsApp1
                 MessageBox.Show(ex.Message);
             }
         }
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            // Si el que se está cerrando es el MDI Parent, dejamos pasar
+            if (e.CloseReason == CloseReason.MdiFormClosing)
+            {
+                base.OnFormClosing(e);
+                return;
+            }
 
+            // En cualquier otro caso, cancelamos el cierre
+            e.Cancel = true;
+        }
         private class TotalRecaudadoPorCategoriaDataSource
         {
             private string categoria;

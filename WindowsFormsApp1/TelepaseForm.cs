@@ -13,14 +13,13 @@ namespace WindowsFormsApp1
 {
     public partial class TelepaseForm : Form
     {
-        private VehiculosBLL vehiculosBLL;
         private List<Form> formsActivos;
         private List<Form> formsDisponibles;
+
         public TelepaseForm(VehiculosBLL vehiculosBLL, List<Form> forms)
         {
             InitializeComponent();
             formsDisponibles = forms;
-            this.vehiculosBLL = vehiculosBLL;
 
             formsActivos = new List<Form>();
         }
